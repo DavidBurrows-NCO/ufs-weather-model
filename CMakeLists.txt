@@ -328,8 +328,19 @@ if(MOM6)
   add_subdirectory(MOM6-interface)
 endif()
 
+###############################################################################
+### Data Components [CDEPS]
+###############################################################################
+if(CDEPS)
+  add_subdirectory(CDEPS-interface)
+endif()
+
 if(CICE6)
-  add_subdirectory(CICE-interface)
+  #add_subdirectory(CICE-interface)
+  find_package(cice REQUIRED CONFIG PATHS "$ENV{cice_ROOT}/lib/cmake" NO_DEFAULT_PATH)
+  set_property(TARGET cice APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "$ENV{cice_ROOT}/CICE/mod")
+  #find_package(cice REQUIRED CONFIG)
+  #target_link_libraries(ufs PUBLIC cice::cice)
 endif()
 
 ###############################################################################
@@ -339,12 +350,6 @@ if(CMEPS)
   add_subdirectory(CMEPS-interface)
 endif()
 
-###############################################################################
-### Data Components [CDEPS]
-###############################################################################
-if(CDEPS)
-  add_subdirectory(CDEPS-interface)
-endif()
 
 ###############################################################################
 ### Land Components [NOAHMP and LM4]
@@ -429,7 +434,7 @@ if(MOM6)
 endif()
 
 if(CICE6)
-  add_dependencies(ufs cice)
+#  add_dependencies(ufs cice)
   list(APPEND _ufs_defs_private FRONT_CICE6=ice_comp_nuopc)
   list(APPEND _ufs_libs_public cice)
 endif()

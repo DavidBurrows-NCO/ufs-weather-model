@@ -5,8 +5,9 @@ help([[Load UFS Model common libraries]])
 local ufs_modules = {
   {["jasper"]          = "4.2.4"},
   {["libpng"]          = "1.6.37"},
-  {["hdf5"]            = "1.14.5"},
+  {["hdf5"]            = "1.14.3"},
   {["netcdf-c"]        = "4.9.2"},
+  {["cice"]        	   = "6.6.3"},
   {["netcdf-fortran"]  = "4.6.1"},
   {["parallelio"]      = "2.6.2"},
   {["esmf"]            = "8.8.0"},
